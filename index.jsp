@@ -25,7 +25,7 @@
 
     <form action="index.jsp" method="get">
         <input type="text" id="name" name="name" placeholder="Enter your name">
-        <button type="submit" id="submitBtn">Say Hello</button>
+        <button type="submit" id="submitBtn">Say Hello!!!</button>
     </form>
 
     <p id="message"><%= message %></p>
