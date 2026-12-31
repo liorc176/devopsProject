@@ -9,7 +9,7 @@ import java.time.Duration;
 
 /**
  * Same scenario as hit-devops.har:
- * open page -> say hello with a name -> submit an empty name -> open About.
+ * open page -> submit a valid form -> Reset -> submit an empty form -> open About.
  *
  * -Dmode=smoke|max|load|stress   which test to run
  * -Dusers=N                new users per second (max mode: added at every step)
@@ -30,14 +30,27 @@ public class HitSimulation extends Simulation {
           .exec(http("1 Open page").get(PAGE)
               .check(status().is(200), substring("HIT DevOps Project")))
           .pause(1)
-          .exec(http("2 Say hello").get(PAGE).queryParam("name", "Dana")
+          .exec(http("2 Valid form").get(PAGE)
+              .queryParam("submitted", "1")
+              .queryParam("name", "Dana")
+              .queryParam("email", "dana@example.com")
+              .queryParam("age", "25")
+              .queryParam("terms", "1")
               .check(status().is(200), substring("Hello, Dana!")))
           .pause(1)
-          .exec(http("3 Empty name").get(PAGE).queryParam("name", "")
-              .check(status().is(200), substring("Error: please enter a name")))
+          .exec(http("3 Reset").get(PAGE)
+              .check(status().is(200), substring("HIT DevOps Project")))
           .pause(1)
-          .exec(http("4 About").get(PAGE).queryParam("about", "1")
-              .check(status().is(200), substring("aboutText")));
+          .exec(http("4 Empty form").get(PAGE)
+              .queryParam("submitted", "1")
+              .queryParam("name", "")
+              .queryParam("email", "")
+              .queryParam("age", "")
+              .check(status().is(200), substring("Error: please fix 3 issues below.")))
+          .pause(1)
+          .exec(http("5 About").get(PAGE)
+              .queryParam("about", "1")
+              .check(status().is(200), substring("id=\"aboutText\"")));
 
   private OpenInjectionStep[] profile() {
     switch (MODE) {
