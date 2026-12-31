@@ -12,15 +12,15 @@ import java.time.Duration;
  * open page -> submit a valid form -> Reset -> submit an empty form -> open About.
  *
  * -Dmode=smoke|max|load|stress   which test to run
- * -Dusers=N                new users per second (max mode: added at every step)
- * -Dfrom=N                 max mode only: warm up for 30 seconds, then start the steps at N
+ * -Dusers=N                users on the site at the same time (max mode: added at every step)
+ * -Dfrom=N                 max mode only: number of users in the first step
  * -DbaseUrl=http://...     server to test
  */
 public class HitSimulation extends Simulation {
 
   private static final String MODE = System.getProperty("mode", "load");
   private static final int USERS = Integer.getInteger("users", 10);
-  private static final int FROM = Integer.getInteger("from", 0);
+  private static final int FROM = Integer.getInteger("from", USERS);
   private static final String BASE_URL = System.getProperty("baseUrl", "http://74.148.50.180:8080");
   private static final String PAGE = "/rondanieldolevlior/index.jsp";
 
@@ -54,29 +54,26 @@ public class HitSimulation extends Simulation {
               .queryParam("about", "1")
               .check(status().is(200), substring("id=\"aboutText\"")));
 
-  private OpenInjectionStep[] profile() {
+  // Closed model: when a user finishes, a new one takes the place,
+  // so the number of users on the site at the same time is exactly what we set.
+  private ClosedInjectionStep[] profile() {
     switch (MODE) {
       case "smoke": // one user, to see that the script works
-        return new OpenInjectionStep[] {atOnceUsers(1)};
-      case "max": // staircase: 10 steps of 20 seconds, USERS more at every step
-        if (FROM > 0) {
-          return new OpenInjectionStep[] {
-            rampUsersPerSec(1).to(FROM).during(Duration.ofSeconds(30)),
-            incrementUsersPerSec(USERS).times(10).eachLevelLasting(Duration.ofSeconds(20)).startingFrom(FROM)
-          };
-        }
-        return new OpenInjectionStep[] {
-          incrementUsersPerSec(USERS).times(10).eachLevelLasting(Duration.ofSeconds(20)).startingFrom(USERS)
+        return new ClosedInjectionStep[] {constantConcurrentUsers(1).during(Duration.ofSeconds(3))};
+      case "max": // staircase: 30 seconds of warm-up, then 10 steps of 20 seconds
+        return new ClosedInjectionStep[] {
+          rampConcurrentUsers(1).to(FROM).during(Duration.ofSeconds(30)),
+          incrementConcurrentUsers(USERS).times(10).eachLevelLasting(Duration.ofSeconds(20)).startingFrom(FROM)
         };
       case "stress": // 3 minutes: keeps climbing up to USERS and stays there
-        return new OpenInjectionStep[] {
-          rampUsersPerSec(1).to(USERS).during(Duration.ofSeconds(120)),
-          constantUsersPerSec(USERS).during(Duration.ofSeconds(60))
+        return new ClosedInjectionStep[] {
+          rampConcurrentUsers(1).to(USERS).during(Duration.ofSeconds(120)),
+          constantConcurrentUsers(USERS).during(Duration.ofSeconds(60))
         };
       case "load": // 3 minutes: short warm-up, then a steady load
-        return new OpenInjectionStep[] {
-          rampUsersPerSec(1).to(USERS).during(Duration.ofSeconds(30)),
-          constantUsersPerSec(USERS).during(Duration.ofSeconds(150))
+        return new ClosedInjectionStep[] {
+          rampConcurrentUsers(1).to(USERS).during(Duration.ofSeconds(30)),
+          constantConcurrentUsers(USERS).during(Duration.ofSeconds(150))
         };
       default:
         throw new IllegalArgumentException("Unknown mode: " + MODE);
@@ -84,6 +81,6 @@ public class HitSimulation extends Simulation {
   }
 
   {
-    setUp(scn.injectOpen(profile())).protocols(httpProtocol);
+    setUp(scn.injectClosed(profile())).protocols(httpProtocol);
   }
 }
