@@ -1,0 +1,68 @@
+package hit;
+
+import static io.gatling.javaapi.core.CoreDsl.*;
+import static io.gatling.javaapi.http.HttpDsl.*;
+
+import io.gatling.javaapi.core.*;
+import io.gatling.javaapi.http.*;
+import java.time.Duration;
+
+/**
+ * Same scenario as hit-devops.har:
+ * open page -> say hello with a name -> submit an empty name -> open About.
+ *
+ * -Dmode=smoke|max|load|stress   which test to run
+ * -Dusers=N                new users per second (max mode: added at every step)
+ * -DbaseUrl=http://...     server to test
+ */
+public class HitSimulation extends Simulation {
+
+  private static final String MODE = System.getProperty("mode", "load");
+  private static final int USERS = Integer.getInteger("users", 10);
+  private static final String BASE_URL = System.getProperty("baseUrl", "http://74.148.50.180:8080");
+  private static final String PAGE = "/rondanieldolevlior/index.jsp";
+
+  private final HttpProtocolBuilder httpProtocol =
+      http.baseUrl(BASE_URL).acceptHeader("text/html").userAgentHeader("Gatling HIT DevOps Project");
+
+  private final ScenarioBuilder scn =
+      scenario("HIT user - " + MODE)
+          .exec(http("1 Open page").get(PAGE)
+              .check(status().is(200), substring("HIT DevOps Project")))
+          .pause(1)
+          .exec(http("2 Say hello").get(PAGE).queryParam("name", "Dana")
+              .check(status().is(200), substring("Hello, Dana!")))
+          .pause(1)
+          .exec(http("3 Empty name").get(PAGE).queryParam("name", "")
+              .check(status().is(200), substring("Error: please enter a name")))
+          .pause(1)
+          .exec(http("4 About").get(PAGE).queryParam("about", "1")
+              .check(status().is(200), substring("aboutText")));
+
+  private OpenInjectionStep[] profile() {
+    switch (MODE) {
+      case "smoke": // one user, to see that the script works
+        return new OpenInjectionStep[] {atOnceUsers(1)};
+      case "max": // staircase: 10 steps of 20 seconds, USERS more at every step
+        return new OpenInjectionStep[] {
+          incrementUsersPerSec(USERS).times(10).eachLevelLasting(Duration.ofSeconds(20)).startingFrom(USERS)
+        };
+      case "stress": // 3 minutes: keeps climbing up to USERS and stays there
+        return new OpenInjectionStep[] {
+          rampUsersPerSec(1).to(USERS).during(Duration.ofSeconds(120)),
+          constantUsersPerSec(USERS).during(Duration.ofSeconds(60))
+        };
+      case "load": // 3 minutes: short warm-up, then a steady load
+        return new OpenInjectionStep[] {
+          rampUsersPerSec(1).to(USERS).during(Duration.ofSeconds(30)),
+          constantUsersPerSec(USERS).during(Duration.ofSeconds(150))
+        };
+      default:
+        throw new IllegalArgumentException("Unknown mode: " + MODE);
+    }
+  }
+
+  {
+    setUp(scn.injectOpen(profile())).protocols(httpProtocol);
+  }
+}
