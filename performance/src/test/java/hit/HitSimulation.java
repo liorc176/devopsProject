@@ -13,12 +13,14 @@ import java.time.Duration;
  *
  * -Dmode=smoke|max|load|stress   which test to run
  * -Dusers=N                new users per second (max mode: added at every step)
+ * -Dfrom=N                 max mode only: warm up for 30 seconds, then start the steps at N
  * -DbaseUrl=http://...     server to test
  */
 public class HitSimulation extends Simulation {
 
   private static final String MODE = System.getProperty("mode", "load");
   private static final int USERS = Integer.getInteger("users", 10);
+  private static final int FROM = Integer.getInteger("from", 0);
   private static final String BASE_URL = System.getProperty("baseUrl", "http://74.148.50.180:8080");
   private static final String PAGE = "/rondanieldolevlior/index.jsp";
 
@@ -57,6 +59,12 @@ public class HitSimulation extends Simulation {
       case "smoke": // one user, to see that the script works
         return new OpenInjectionStep[] {atOnceUsers(1)};
       case "max": // staircase: 10 steps of 20 seconds, USERS more at every step
+        if (FROM > 0) {
+          return new OpenInjectionStep[] {
+            rampUsersPerSec(1).to(FROM).during(Duration.ofSeconds(30)),
+            incrementUsersPerSec(USERS).times(10).eachLevelLasting(Duration.ofSeconds(20)).startingFrom(FROM)
+          };
+        }
         return new OpenInjectionStep[] {
           incrementUsersPerSec(USERS).times(10).eachLevelLasting(Duration.ofSeconds(20)).startingFrom(USERS)
         };
