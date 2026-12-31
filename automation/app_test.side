@@ -35,20 +35,6 @@
       "targets": [],
       "value": ""
     }, {
-      "id": "166d93d7-404a-4aac-bc9a-b7d0e11863f3",
-      "comment": "",
-      "command": "click",
-      "target": "id=name",
-      "targets": [
-        ["id=name", "id"],
-        ["name=name", "name"],
-        ["css=#name", "css:finder"],
-        ["xpath=//input[@id='name']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div/input", "xpath:idRelative"],
-        ["xpath=//div/input", "xpath:position"]
-      ],
-      "value": ""
-    }, {
       "id": "f555ea49-ac24-446b-9fd1-a93fbc740e77",
       "comment": "",
       "command": "type",
@@ -61,21 +47,7 @@
         ["xpath=//form[@id='userForm']/div/input", "xpath:idRelative"],
         ["xpath=//div/input", "xpath:position"]
       ],
-      "value": "dd"
-    }, {
-      "id": "d57e1d0d-e6f5-4e18-b911-8d89d3241f19",
-      "comment": "",
-      "command": "click",
-      "target": "id=email",
-      "targets": [
-        ["id=email", "id"],
-        ["name=email", "name"],
-        ["css=#email", "css:finder"],
-        ["xpath=//input[@id='email']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div[2]/input", "xpath:idRelative"],
-        ["xpath=//div[2]/input", "xpath:position"]
-      ],
-      "value": ""
+      "value": "username"
     }, {
       "id": "0bb08b5a-18e3-457c-9205-1d8f3b3914c0",
       "comment": "",
@@ -89,21 +61,7 @@
         ["xpath=//form[@id='userForm']/div[2]/input", "xpath:idRelative"],
         ["xpath=//div[2]/input", "xpath:position"]
       ],
-      "value": "dd@g.com"
-    }, {
-      "id": "53c3ec08-ea62-41fe-8d6e-59e5680f7e2a",
-      "comment": "",
-      "command": "click",
-      "target": "id=age",
-      "targets": [
-        ["id=age", "id"],
-        ["name=age", "name"],
-        ["css=#age", "css:finder"],
-        ["xpath=//input[@id='age']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div[3]/input", "xpath:idRelative"],
-        ["xpath=//div[3]/input", "xpath:position"]
-      ],
-      "value": ""
+      "value": "check@example.com"
     }, {
       "id": "6564d967-714c-46cd-98c2-fb7e9814f647",
       "comment": "",
@@ -117,7 +75,7 @@
         ["xpath=//form[@id='userForm']/div[3]/input", "xpath:idRelative"],
         ["xpath=//div[3]/input", "xpath:position"]
       ],
-      "value": "44"
+      "value": "69"
     }, {
       "id": "7d21b29f-3eea-421f-a33b-44ade325e173",
       "comment": "",
@@ -149,10 +107,10 @@
     }, {
       "id": "24a0898b-9418-4674-b2f5-a91f59e215de",
       "comment": "",
-      "command": "verifyText",
+      "command": "assertText",
       "target": "id=message",
       "targets": [],
-      "value": "Hello, dd!"
+      "value": "Hello, username!"
     }, {
       "id": "81d03077-36b7-4408-b67c-0647eb652b83",
       "comment": "",
@@ -172,7 +130,7 @@
     }, {
       "id": "537e61bf-159a-4846-9b50-58d423233abf",
       "comment": "",
-      "command": "assertElementPresent",
+      "command": "verifyElementPresent",
       "target": "id=aboutText",
       "targets": [],
       "value": ""
@@ -193,20 +151,6 @@
       ],
       "value": ""
     }, {
-      "id": "fce14be3-9351-49c1-8522-b582ff7852e8",
-      "comment": "",
-      "command": "click",
-      "target": "id=name",
-      "targets": [
-        ["id=name", "id"],
-        ["name=name", "name"],
-        ["css=#name", "css:finder"],
-        ["xpath=//input[@id='name']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div/input", "xpath:idRelative"],
-        ["xpath=//div/input", "xpath:position"]
-      ],
-      "value": ""
-    }, {
       "id": "c7c3c495-96c5-432f-b481-31e5a7ff41dd",
       "comment": "",
       "command": "type",
@@ -220,20 +164,6 @@
         ["xpath=//div/input", "xpath:position"]
       ],
       "value": "dd"
-    }, {
-      "id": "0902bae5-2b6c-4c3c-a378-463da76c4264",
-      "comment": "",
-      "command": "click",
-      "target": "id=email",
-      "targets": [
-        ["id=email", "id"],
-        ["name=email", "name"],
-        ["css=#email", "css:finder"],
-        ["xpath=//input[@id='email']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div[2]/input", "xpath:idRelative"],
-        ["xpath=//div[2]/input", "xpath:position"]
-      ],
-      "value": ""
     }, {
       "id": "5e81387d-7eb9-4a67-a737-129cf8111063",
       "comment": "",
@@ -249,20 +179,6 @@
       ],
       "value": "d"
     }, {
-      "id": "42e8137e-eac8-4ac4-887c-13db6644a7c6",
-      "comment": "",
-      "command": "click",
-      "target": "id=age",
-      "targets": [
-        ["id=age", "id"],
-        ["name=age", "name"],
-        ["css=#age", "css:finder"],
-        ["xpath=//input[@id='age']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div[3]/input", "xpath:idRelative"],
-        ["xpath=//div[3]/input", "xpath:position"]
-      ],
-      "value": ""
-    }, {
       "id": "7e45ae3e-95b8-4c04-85f2-bb1e68abef29",
       "comment": "",
       "command": "type",
@@ -275,7 +191,21 @@
         ["xpath=//form[@id='userForm']/div[3]/input", "xpath:idRelative"],
         ["xpath=//div[3]/input", "xpath:position"]
       ],
-      "value": "1"
+      "value": "100"
+    }, {
+      "id": "5f025084-379a-4d72-a15a-a98ce5ed685d",
+      "comment": "",
+      "command": "click",
+      "target": "id=terms",
+      "targets": [
+        ["id=terms", "id"],
+        ["name=terms", "name"],
+        ["css=#terms", "css:finder"],
+        ["xpath=//input[@id='terms']", "xpath:attributes"],
+        ["xpath=//form[@id='userForm']/div[4]/input", "xpath:idRelative"],
+        ["xpath=//div[4]/input", "xpath:position"]
+      ],
+      "value": ""
     }, {
       "id": "e7ce68e2-9b6b-497f-a66d-a36923541be0",
       "comment": "",
@@ -296,7 +226,7 @@
       "command": "verifyNotText",
       "target": "id=message",
       "targets": [],
-      "value": "Hello, dd!"
+      "value": "Hello, username!"
     }]
   }],
   "suites": [{
