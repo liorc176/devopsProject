@@ -3,240 +3,528 @@
   "version": "2.0",
   "name": "HIT_DevOps_Project",
   "url": "http://74.148.50.180:8080",
-  "tests": [{
-    "id": "e6910655-2afa-4325-84ee-ed290a2acad0",
-    "name": "HIT_DevOps_Full_Flow",
-    "commands": [{
-      "id": "8c088650-182e-4e94-847f-daedcde10dd8",
-      "comment": "",
-      "command": "open",
-      "target": "/rondanieldolevlior/",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "e7708ee4-9f03-4598-a83c-48d9edee1d45",
-      "comment": "",
-      "command": "assertTitle",
-      "target": "HIT DevOps Project",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "50d6eda6-c17a-41b5-83cd-71a9bf7f69cd",
-      "comment": "",
-      "command": "setWindowSize",
-      "target": "1296x768",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "993562b0-6c34-4e52-a7ae-e89041b34207",
-      "comment": "",
-      "command": "verifyEditable",
-      "target": "id=name",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "f555ea49-ac24-446b-9fd1-a93fbc740e77",
-      "comment": "",
-      "command": "type",
-      "target": "id=name",
-      "targets": [
-        ["id=name", "id"],
-        ["name=name", "name"],
-        ["css=#name", "css:finder"],
-        ["xpath=//input[@id='name']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div/input", "xpath:idRelative"],
-        ["xpath=//div/input", "xpath:position"]
-      ],
-      "value": "username"
-    }, {
-      "id": "0bb08b5a-18e3-457c-9205-1d8f3b3914c0",
-      "comment": "",
-      "command": "type",
-      "target": "id=email",
-      "targets": [
-        ["id=email", "id"],
-        ["name=email", "name"],
-        ["css=#email", "css:finder"],
-        ["xpath=//input[@id='email']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div[2]/input", "xpath:idRelative"],
-        ["xpath=//div[2]/input", "xpath:position"]
-      ],
-      "value": "check@example.com"
-    }, {
-      "id": "6564d967-714c-46cd-98c2-fb7e9814f647",
-      "comment": "",
-      "command": "type",
-      "target": "id=age",
-      "targets": [
-        ["id=age", "id"],
-        ["name=age", "name"],
-        ["css=#age", "css:finder"],
-        ["xpath=//input[@id='age']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div[3]/input", "xpath:idRelative"],
-        ["xpath=//div[3]/input", "xpath:position"]
-      ],
-      "value": "69"
-    }, {
-      "id": "7d21b29f-3eea-421f-a33b-44ade325e173",
-      "comment": "",
-      "command": "click",
-      "target": "id=terms",
-      "targets": [
-        ["id=terms", "id"],
-        ["name=terms", "name"],
-        ["css=#terms", "css:finder"],
-        ["xpath=//input[@id='terms']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div[4]/input", "xpath:idRelative"],
-        ["xpath=//div[4]/input", "xpath:position"]
-      ],
-      "value": ""
-    }, {
-      "id": "5d8b4573-a515-46f4-b29e-dcc313413d20",
-      "comment": "",
-      "command": "click",
-      "target": "id=submitBtn",
-      "targets": [
-        ["id=submitBtn", "id"],
-        ["css=#submitBtn", "css:finder"],
-        ["xpath=//button[@id='submitBtn']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/button", "xpath:idRelative"],
-        ["xpath=//button", "xpath:position"],
-        ["xpath=//button[contains(.,'Say Hello!!!')]", "xpath:innerText"]
-      ],
-      "value": ""
-    }, {
-      "id": "24a0898b-9418-4674-b2f5-a91f59e215de",
-      "comment": "",
-      "command": "assertText",
-      "target": "id=message",
-      "targets": [],
-      "value": "Hello, username!"
-    }, {
-      "id": "81d03077-36b7-4408-b67c-0647eb652b83",
-      "comment": "",
-      "command": "click",
-      "target": "id=aboutLink",
-      "targets": [
-        ["id=aboutLink", "id"],
-        ["linkText=About", "linkText"],
-        ["css=#aboutLink", "css:finder"],
-        ["xpath=//a[contains(text(),'About')]", "xpath:link"],
-        ["xpath=//a[@id='aboutLink']", "xpath:attributes"],
-        ["xpath=//a[contains(@href, 'index.jsp?about=1')]", "xpath:href"],
-        ["xpath=//a", "xpath:position"],
-        ["xpath=//a[contains(.,'About')]", "xpath:innerText"]
-      ],
-      "value": ""
-    }, {
-      "id": "537e61bf-159a-4846-9b50-58d423233abf",
-      "comment": "",
-      "command": "verifyElementPresent",
-      "target": "id=aboutText",
-      "targets": [],
-      "value": ""
-    }, {
-      "id": "1fc750e3-35bf-40d8-b776-52f6d32c16be",
-      "comment": "",
-      "command": "click",
-      "target": "id=resetLink",
-      "targets": [
-        ["id=resetLink", "id"],
-        ["linkText=Reset", "linkText"],
-        ["css=#resetLink", "css:finder"],
-        ["xpath=//a[contains(text(),'Reset')]", "xpath:link"],
-        ["xpath=//a[@id='resetLink']", "xpath:attributes"],
-        ["xpath=(//a[contains(@href, 'index.jsp')])[2]", "xpath:href"],
-        ["xpath=//a[2]", "xpath:position"],
-        ["xpath=//a[contains(.,'Reset')]", "xpath:innerText"]
-      ],
-      "value": ""
-    }, {
-      "id": "c7c3c495-96c5-432f-b481-31e5a7ff41dd",
-      "comment": "",
-      "command": "type",
-      "target": "id=name",
-      "targets": [
-        ["id=name", "id"],
-        ["name=name", "name"],
-        ["css=#name", "css:finder"],
-        ["xpath=//input[@id='name']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div/input", "xpath:idRelative"],
-        ["xpath=//div/input", "xpath:position"]
-      ],
-      "value": "dd"
-    }, {
-      "id": "5e81387d-7eb9-4a67-a737-129cf8111063",
-      "comment": "",
-      "command": "type",
-      "target": "id=email",
-      "targets": [
-        ["id=email", "id"],
-        ["name=email", "name"],
-        ["css=#email", "css:finder"],
-        ["xpath=//input[@id='email']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div[2]/input", "xpath:idRelative"],
-        ["xpath=//div[2]/input", "xpath:position"]
-      ],
-      "value": "d"
-    }, {
-      "id": "7e45ae3e-95b8-4c04-85f2-bb1e68abef29",
-      "comment": "",
-      "command": "type",
-      "target": "id=age",
-      "targets": [
-        ["id=age", "id"],
-        ["name=age", "name"],
-        ["css=#age", "css:finder"],
-        ["xpath=//input[@id='age']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div[3]/input", "xpath:idRelative"],
-        ["xpath=//div[3]/input", "xpath:position"]
-      ],
-      "value": "100"
-    }, {
-      "id": "5f025084-379a-4d72-a15a-a98ce5ed685d",
-      "comment": "",
-      "command": "click",
-      "target": "id=terms",
-      "targets": [
-        ["id=terms", "id"],
-        ["name=terms", "name"],
-        ["css=#terms", "css:finder"],
-        ["xpath=//input[@id='terms']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/div[4]/input", "xpath:idRelative"],
-        ["xpath=//div[4]/input", "xpath:position"]
-      ],
-      "value": ""
-    }, {
-      "id": "e7ce68e2-9b6b-497f-a66d-a36923541be0",
-      "comment": "",
-      "command": "click",
-      "target": "id=submitBtn",
-      "targets": [
-        ["id=submitBtn", "id"],
-        ["css=#submitBtn", "css:finder"],
-        ["xpath=//button[@id='submitBtn']", "xpath:attributes"],
-        ["xpath=//form[@id='userForm']/button", "xpath:idRelative"],
-        ["xpath=//button", "xpath:position"],
-        ["xpath=//button[contains(.,'Say Hello!!!')]", "xpath:innerText"]
-      ],
-      "value": ""
-    }, {
-      "id": "04f51d53-b9c7-487f-8610-16fad8c66c00",
-      "comment": "",
-      "command": "verifyNotText",
-      "target": "id=message",
-      "targets": [],
-      "value": "Hello, username!"
-    }]
-  }],
-  "suites": [{
-    "id": "a49e8518-8f02-432c-8f0a-650791be2dc0",
-    "name": "Default Suite",
-    "persistSession": false,
-    "parallel": false,
-    "timeout": 300,
-    "tests": ["e6910655-2afa-4325-84ee-ed290a2acad0"]
-  }],
-  "urls": ["http://74.148.50.180:8080/"],
+  "tests": [
+    {
+      "id": "e6910655-2afa-4325-84ee-ed290a2acad0",
+      "name": "HIT_DevOps_Full_Flow",
+      "commands": [
+        {
+          "id": "8c088650-182e-4e94-847f-daedcde10dd8",
+          "comment": "",
+          "command": "open",
+          "target": "/rondanieldolevlior/",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "e7708ee4-9f03-4598-a83c-48d9edee1d45",
+          "comment": "",
+          "command": "assertTitle",
+          "target": "HIT DevOps Project",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "50d6eda6-c17a-41b5-83cd-71a9bf7f69cd",
+          "comment": "",
+          "command": "setWindowSize",
+          "target": "1296x768",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "993562b0-6c34-4e52-a7ae-e89041b34207",
+          "comment": "",
+          "command": "verifyEditable",
+          "target": "id=name",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "f555ea49-ac24-446b-9fd1-a93fbc740e77",
+          "comment": "",
+          "command": "type",
+          "target": "id=name",
+          "targets": [
+            [
+              "id=name",
+              "id"
+            ],
+            [
+              "name=name",
+              "name"
+            ],
+            [
+              "css=#name",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='name']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='userForm']/div/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//div/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "username"
+        },
+        {
+          "id": "0bb08b5a-18e3-457c-9205-1d8f3b3914c0",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [
+            [
+              "id=email",
+              "id"
+            ],
+            [
+              "name=email",
+              "name"
+            ],
+            [
+              "css=#email",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='email']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='userForm']/div[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//div[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "check@example.com"
+        },
+        {
+          "id": "6564d967-714c-46cd-98c2-fb7e9814f647",
+          "comment": "",
+          "command": "type",
+          "target": "id=age",
+          "targets": [
+            [
+              "id=age",
+              "id"
+            ],
+            [
+              "name=age",
+              "name"
+            ],
+            [
+              "css=#age",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='age']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='userForm']/div[3]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//div[3]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "69"
+        },
+        {
+          "id": "7d21b29f-3eea-421f-a33b-44ade325e173",
+          "comment": "",
+          "command": "click",
+          "target": "id=terms",
+          "targets": [
+            [
+              "id=terms",
+              "id"
+            ],
+            [
+              "name=terms",
+              "name"
+            ],
+            [
+              "css=#terms",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='terms']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='userForm']/div[4]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//div[4]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "5d8b4573-a515-46f4-b29e-dcc313413d20",
+          "comment": "",
+          "command": "click",
+          "target": "id=submitBtn",
+          "targets": [
+            [
+              "id=submitBtn",
+              "id"
+            ],
+            [
+              "css=#submitBtn",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[@id='submitBtn']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='userForm']/button",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//button",
+              "xpath:position"
+            ],
+            [
+              "xpath=//button[contains(.,'Say Hello!!!')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "195b85b9-7126-49ca-9c90-4406dc917b10",
+          "comment": "wait for the new page",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "24a0898b-9418-4674-b2f5-a91f59e215de",
+          "comment": "",
+          "command": "assertText",
+          "target": "id=message",
+          "targets": [],
+          "value": "Hello, username!"
+        },
+        {
+          "id": "81d03077-36b7-4408-b67c-0647eb652b83",
+          "comment": "",
+          "command": "click",
+          "target": "id=aboutLink",
+          "targets": [
+            [
+              "id=aboutLink",
+              "id"
+            ],
+            [
+              "linkText=About",
+              "linkText"
+            ],
+            [
+              "css=#aboutLink",
+              "css:finder"
+            ],
+            [
+              "xpath=//a[contains(text(),'About')]",
+              "xpath:link"
+            ],
+            [
+              "xpath=//a[@id='aboutLink']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//a[contains(@href, 'index.jsp?about=1')]",
+              "xpath:href"
+            ],
+            [
+              "xpath=//a",
+              "xpath:position"
+            ],
+            [
+              "xpath=//a[contains(.,'About')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "0a22f74b-bd49-4be1-a302-206c7fa6c073",
+          "comment": "wait for the new page",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "537e61bf-159a-4846-9b50-58d423233abf",
+          "comment": "",
+          "command": "verifyElementPresent",
+          "target": "id=aboutText",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "1fc750e3-35bf-40d8-b776-52f6d32c16be",
+          "comment": "",
+          "command": "click",
+          "target": "id=resetLink",
+          "targets": [
+            [
+              "id=resetLink",
+              "id"
+            ],
+            [
+              "linkText=Reset",
+              "linkText"
+            ],
+            [
+              "css=#resetLink",
+              "css:finder"
+            ],
+            [
+              "xpath=//a[contains(text(),'Reset')]",
+              "xpath:link"
+            ],
+            [
+              "xpath=//a[@id='resetLink']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=(//a[contains(@href, 'index.jsp')])[2]",
+              "xpath:href"
+            ],
+            [
+              "xpath=//a[2]",
+              "xpath:position"
+            ],
+            [
+              "xpath=//a[contains(.,'Reset')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "ab72fbc1-3beb-47e1-95b5-0ec0c101080f",
+          "comment": "wait for the new page",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "c7c3c495-96c5-432f-b481-31e5a7ff41dd",
+          "comment": "",
+          "command": "type",
+          "target": "id=name",
+          "targets": [
+            [
+              "id=name",
+              "id"
+            ],
+            [
+              "name=name",
+              "name"
+            ],
+            [
+              "css=#name",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='name']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='userForm']/div/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//div/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "dd"
+        },
+        {
+          "id": "5e81387d-7eb9-4a67-a737-129cf8111063",
+          "comment": "",
+          "command": "type",
+          "target": "id=email",
+          "targets": [
+            [
+              "id=email",
+              "id"
+            ],
+            [
+              "name=email",
+              "name"
+            ],
+            [
+              "css=#email",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='email']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='userForm']/div[2]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//div[2]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "d"
+        },
+        {
+          "id": "7e45ae3e-95b8-4c04-85f2-bb1e68abef29",
+          "comment": "",
+          "command": "type",
+          "target": "id=age",
+          "targets": [
+            [
+              "id=age",
+              "id"
+            ],
+            [
+              "name=age",
+              "name"
+            ],
+            [
+              "css=#age",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='age']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='userForm']/div[3]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//div[3]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": "100"
+        },
+        {
+          "id": "5f025084-379a-4d72-a15a-a98ce5ed685d",
+          "comment": "",
+          "command": "click",
+          "target": "id=terms",
+          "targets": [
+            [
+              "id=terms",
+              "id"
+            ],
+            [
+              "name=terms",
+              "name"
+            ],
+            [
+              "css=#terms",
+              "css:finder"
+            ],
+            [
+              "xpath=//input[@id='terms']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='userForm']/div[4]/input",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//div[4]/input",
+              "xpath:position"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "e7ce68e2-9b6b-497f-a66d-a36923541be0",
+          "comment": "",
+          "command": "click",
+          "target": "id=submitBtn",
+          "targets": [
+            [
+              "id=submitBtn",
+              "id"
+            ],
+            [
+              "css=#submitBtn",
+              "css:finder"
+            ],
+            [
+              "xpath=//button[@id='submitBtn']",
+              "xpath:attributes"
+            ],
+            [
+              "xpath=//form[@id='userForm']/button",
+              "xpath:idRelative"
+            ],
+            [
+              "xpath=//button",
+              "xpath:position"
+            ],
+            [
+              "xpath=//button[contains(.,'Say Hello!!!')]",
+              "xpath:innerText"
+            ]
+          ],
+          "value": ""
+        },
+        {
+          "id": "b562b3b5-8657-4046-ae33-6975f8efbafe",
+          "comment": "wait for the new page",
+          "command": "pause",
+          "target": "1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "04f51d53-b9c7-487f-8610-16fad8c66c00",
+          "comment": "",
+          "command": "verifyNotText",
+          "target": "id=message",
+          "targets": [],
+          "value": "Hello, username!"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "a49e8518-8f02-432c-8f0a-650791be2dc0",
+      "name": "Default Suite",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "e6910655-2afa-4325-84ee-ed290a2acad0"
+      ]
+    }
+  ],
+  "urls": [
+    "http://74.148.50.180:8080/"
+  ],
   "plugins": []
 }
